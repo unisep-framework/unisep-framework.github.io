@@ -44,11 +44,12 @@ def orthonormal_frame(primary_label: str, primary_vector: ArrayLike,
     product of the two, taken in the order that makes (e_X, e_Y, e_Z)
     right-handed.
 
-    The caller chooses which axes are primary and secondary (no per-segment
-    defaults are defined in UNISEP 0.2.0, decision D6). For example, a thigh
+    The caller chooses which axes are primary and secondary (UNISEP 0.2.0
+    defines no per-segment defaults). For example, a thigh
     frame could be built with X (medial → lateral epicondyle) as primary and Z
     (epicondyle midpoint → greater trochanter) as secondary; for the thorax
-    the secondary Z vector is the longitudinal body axis (decision D1).
+    the secondary Z vector is the longitudinal axis of the body (formal
+    definition).
 
     Returns:
         dict mapping "X", "Y", "Z" to unit vectors (numpy arrays of shape (3,)).

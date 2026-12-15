@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Compare the v0.1.1 landmark-table inventory with the current table (check A4).
+"""Compare the v0.1.1 landmark-table inventory with the current table.
 
 Reports every change of an axis definition (direction swap or landmark rename)
 and every changed example coordinate, then checks that the set of changes is
-exactly the set specified for UNISEP 0.2.0 (Section 9.3 of the revision brief,
-plus the FME -> FMH renaming of the foot, decision D2). Also runs the left/right
-symmetry check of the examples (check A6).
+exactly the set of changes made for UNISEP 0.2.0 (the axis swaps of the global
+axis convention listed in CHANGELOG.md, plus the FME -> FMH renaming of the
+foot). Also runs the left/right symmetry check of the examples.
 
 Usage:
     python scripts/compare_inventory.py [--markdown]
@@ -35,7 +35,7 @@ EXPECTED_AXIS = {
     ("9", "X"): "swap",
     ("4", "X"): "swap",
     ("5", "X"): "swap",
-    ("14", "Y"): "rename",  # FME -> FMH (D2)
+    ("14", "Y"): "rename",  # FME -> FMH
     ("15", "Y"): "rename",
 }
 
@@ -53,14 +53,31 @@ EXPECTED_COORDS = {
     ("9", "mocap", "9"): ((0, 50, 50), (100, 50, 50)),
 }
 
+# Example labels corrected in 0.2.0: (segment, kind) -> {old label: new label}.
+# The left wrist and left ankle markers are F and H in the dataset figure
+# (Warmerdam et al., 2022), not E and G as on the right side.
+EXPECTED_RELABEL = {
+    ("9", "mocap"): {"E": "F"},
+    ("13", "mocap"): {"G": "H"},
+}
+
 # Examples on a swapped axis whose value is invariant (50 -> 100 - 50) or that
-# are deliberately not converted (left upper-arm exception).
+# are deliberately not converted (left upper arm: the sensors are lateral, and
+# X = 0 % already marks the lateral epicondyle in the new definition).
 INFO_UNCHANGED = {
     ("8", "mocap", "E"): "X = 50 on swapped axis: 100 - 50 = 50 (no change)",
-    ("9", "mocap", "E"): "X = 50 on swapped axis: 100 - 50 = 50 (no change)",
-    ("7", "imu", "4"): "left upper-arm exception: kept, author confirmation needed",
-    ("7", "mocap", "7"): "left upper-arm exception: kept, author confirmation needed",
-    ("7", "mocap", "D"): "left upper-arm exception: kept, author confirmation needed",
+    ("9", "mocap", "F"): "X = 50 on swapped axis: 100 - 50 = 50 (no change)",
+    ("7", "imu", "4"): "left upper arm: kept, lateral sensor already at X = 0 % (LHE)",
+    ("7", "mocap", "7"): "left upper arm: kept, lateral sensor already at X = 0 % (LHE)",
+    ("7", "mocap", "D"): "left upper arm: kept, lateral sensor already at X = 0 % (LHE)",
+}
+
+# Left/right example pairs whose difference is real: in the dataset figure
+# (Warmerdam et al., 2022) the left upper-arm and forearm markers sit at a
+# different height than the right ones.
+EXPECTED_ASYMMETRY = {
+    ("Upper-arm", "mocap", "6", "7"): "markers at different heights in the dataset figure",
+    ("Forearm", "mocap", "8", "9"): "markers at different heights in the dataset figure",
 }
 
 ALIASES = {
@@ -114,7 +131,8 @@ def compare(old_rows, new_rows):
                 axis_changes.append({"segment": seg, "side": o["side"], "name": o["name"], "axis": k,
                                      "kind": kind, "old": o["axes"][k], "new": n["axes"][k]})
         for kind in ("imu", "mocap"):
-            oe = {e["label"]: tuple(e["coords"]) for e in o[kind]}
+            relabel = EXPECTED_RELABEL.get((seg, kind), {})
+            oe = {relabel.get(e["label"], e["label"]): tuple(e["coords"]) for e in o[kind]}
             ne = {e["label"]: tuple(e["coords"]) for e in n[kind]}
             if oe.keys() != ne.keys():
                 problems.append(f"segment {seg} {kind}: example labels differ {sorted(oe.keys() ^ ne.keys())}")
@@ -141,7 +159,7 @@ def compare(old_rows, new_rows):
 
 
 def symmetry(rows):
-    """Check X_left = 100 - X_right, Y_left = Y_right, Z_left = Z_right (A6).
+    """Check X_left = 100 - X_right, Y_left = Y_right, Z_left = Z_right.
 
     Left/right examples of the same segment and label type are paired in the
     order in which they appear in the table cell.
@@ -162,10 +180,13 @@ def symmetry(rows):
                     devs.append(f"Y: {yl} ≠ {yr}")
                 if zl != zr:
                     devs.append(f"Z: {zl} ≠ {zr}")
+                expected = EXPECTED_ASYMMETRY.get((name, kind, er["label"], el["label"]))
+                if devs and expected:
+                    devs.append(f"expected: {expected}")
                 results.append({"name": name, "kind": kind,
                                  "right": f"{right['segment']}:{er['label']} {tuple(er['coords'])}",
                                  "left": f"{left['segment']}:{el['label']} {tuple(el['coords'])}",
-                                 "ok": not devs, "deviation": "; ".join(devs)})
+                                 "ok": not devs or expected is not None, "deviation": "; ".join(devs)})
             if len(right[kind]) != len(left[kind]):
                 results.append({"name": name, "kind": kind, "right": str(len(right[kind])),
                                 "left": str(len(left[kind])), "ok": False,
@@ -198,18 +219,18 @@ def main(argv=None) -> int:
     print("| Segment | Example | Value | Note |\n|---|---|---|---|")
     for c in notes:
         print(f"| {_seg(c)} | {c['kind'].upper()} {c['label']} | {c['value']} | {c['note']} |")
-    print("\n### Symmetry check (A6)\n")
+    print("\n### Symmetry check\n")
     print("| Segment | Type | Right | Left | Result |\n|---|---|---|---|---|")
     for s in sym:
         print(f"| {s['name']} | {s['kind'].upper()} | {s['right']} | {s['left']} | "
-              f"{'ok' if s['ok'] else 'DEVIATION: ' + s['deviation']} |")
+              f"{('ok' + (' (' + s['deviation'] + ')' if s['deviation'] else '')) if s['ok'] else 'DEVIATION: ' + s['deviation']} |")
     print()
     if problems:
-        print("A4 RESULT: FAIL — observed changes differ from the specification:")
+        print("INVENTORY CHECK: FAIL — observed changes differ from the specification:")
         for p in problems:
             print(f"  - {p}")
         return 1
-    print(f"A4 RESULT: PASS — {len(axis_changes)} axis changes and {len(coord_changes)} example changes, "
+    print(f"INVENTORY CHECK: PASS — {len(axis_changes)} axis changes and {len(coord_changes)} example changes, "
           "exactly as specified.")
     return 0
 

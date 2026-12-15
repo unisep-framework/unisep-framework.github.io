@@ -3,8 +3,9 @@
 
 Discovers JSON files and classifies each one:
 
-  (i)   objects with key ``UNISEPPlacements``   -> every entry is validated
-        against the placement-record schema;
+  (i)   objects with key ``UNISEPPlacements``   -> validated against the
+        placement-file schema, which validates every entry against the
+        placement-record schema;
   (ii)  objects with key ``BodySegment``         -> validated against the schema;
   (iii) objects with key ``EMGCoordinateSystem`` -> checked as a BIDS EMG
         coordinate-system file (EMG-BIDS, BIDS 1.11).
@@ -22,7 +23,8 @@ Searched locations (relative to the repository root, unless paths are given):
 
 Also checks that the enumerations of ``MeasurementMethod`` and
 ``LandmarkIdentification`` in the schema equal the values in
-``vocabularies.json``.
+``vocabularies.json``, and that the schema rules linking ``MeasurementMethod``
+to ``PrecisionLevel`` equal the nominal precision levels given there.
 
 Prints one line per file and exits non-zero if any valid file fails, any
 invalid fixture passes (or fails for an unexpected reason), or the
@@ -39,9 +41,11 @@ import sys
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
 
 REPO = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = REPO / "schema" / "v0.2" / "placement-record.schema.json"
+FILE_SCHEMA_PATH = REPO / "schema" / "v0.2" / "placement-file.schema.json"
 VOCAB_PATH = REPO / "schema" / "v0.2" / "vocabularies.json"
 
 #: Keys of ``*_coordsystem.json`` for EMG defined by BIDS 1.11.
@@ -64,6 +68,22 @@ def make_validator(schema: dict | None = None) -> Draft202012Validator:
     schema = schema or load_schema()
     Draft202012Validator.check_schema(schema)
     return Draft202012Validator(schema)
+
+
+def load_file_schema() -> dict:
+    return json.loads(FILE_SCHEMA_PATH.read_text(encoding="utf-8"))
+
+
+def make_file_validator(schema: dict | None = None, file_schema: dict | None = None) -> Draft202012Validator:
+    """Validator for files that group records under ``UNISEPPlacements``.
+
+    The ``$ref`` to the placement-record schema is resolved locally.
+    """
+    schema = schema or load_schema()
+    file_schema = file_schema or load_file_schema()
+    Draft202012Validator.check_schema(file_schema)
+    registry = Registry().with_resource(schema["$id"], Resource.from_contents(schema))
+    return Draft202012Validator(file_schema, registry=registry)
 
 
 def _is_number(v) -> bool:
@@ -107,7 +127,7 @@ def check_coordsystem(obj: dict) -> tuple[list[str], list[str]]:
     return errors, info
 
 
-def check_file(path: Path, validator) -> tuple[str, list[str], list[str]]:
+def check_file(path: Path, validator, file_validator=None) -> tuple[str, list[str], list[str]]:
     """Classify and check one file. Returns (kind, errors, info)."""
     try:
         obj = json.loads(path.read_text(encoding="utf-8"))
@@ -119,10 +139,8 @@ def check_file(path: Path, validator) -> tuple[str, list[str], list[str]]:
         placements = obj["UNISEPPlacements"]
         if not isinstance(placements, dict) or not placements:
             return "placements", ["UNISEPPlacements must be a non-empty object"], []
-        errors = []
-        for name, rec in placements.items():
-            errors += [f"{name}: {m}" for m in check_placement(rec, validator)]
-        return f"placements[{len(placements)}]", errors, []
+        file_validator = file_validator or make_file_validator()
+        return f"placements[{len(placements)}]", check_placement(obj, file_validator), []
     if "BodySegment" in obj:
         return "placement", check_placement(obj, validator), []
     if "EMGCoordinateSystem" in obj:
@@ -140,6 +158,29 @@ def check_vocabulary_consistency(schema: dict) -> list[str]:
         if in_schema != in_vocab:
             problems.append(f"{key}: schema enum {in_schema} != vocabularies.json {in_vocab}")
     return problems
+
+
+def schema_precision_levels(schema: dict) -> dict[str, int]:
+    """Map MeasurementMethod values to the PrecisionLevel fixed by the schema rules."""
+    levels = {}
+    for rule in schema.get("allOf", []):
+        method = rule.get("if", {}).get("properties", {}).get("MeasurementMethod", {})
+        level = rule.get("then", {}).get("properties", {}).get("PrecisionLevel", {}).get("const")
+        if level is None:
+            continue
+        for value in ([method["const"]] if "const" in method else method.get("enum", [])):
+            levels[value] = level
+    return levels
+
+
+def check_precision_consistency(schema: dict) -> list[str]:
+    vocab = json.loads(VOCAB_PATH.read_text(encoding="utf-8"))
+    nominal = {e["value"]: e["nominalPrecisionLevel"] for e in vocab["MeasurementMethod"]
+               if e.get("nominalPrecisionLevel") is not None}
+    in_schema = schema_precision_levels(schema)
+    if in_schema != nominal:
+        return [f"PrecisionLevel rules {in_schema} != nominal levels in vocabularies.json {nominal}"]
+    return []
 
 
 def _in_bids_minimal(path: Path) -> bool:
@@ -172,9 +213,10 @@ def _rel(p: Path) -> str:
 def run(files: list[tuple[Path, bool]], out=sys.stdout) -> int:
     schema = load_schema()
     validator = make_validator(schema)
+    file_validator = make_file_validator(schema)
     failures = 0
     for path, must_be_valid in files:
-        kind, errors, info = check_file(path, validator)
+        kind, errors, info = check_file(path, validator, file_validator)
         note = f" [{'; '.join(info)}]" if info else ""
         if must_be_valid:
             if errors:
@@ -204,6 +246,13 @@ def run(files: list[tuple[Path, bool]], out=sys.stdout) -> int:
             print(f"FAIL  vocabulary consistency: {p}", file=out)
     else:
         print("ok    vocabulary consistency: schema enumerations equal vocabularies.json", file=out)
+    problems = check_precision_consistency(schema)
+    if problems:
+        failures += 1
+        for p in problems:
+            print(f"FAIL  precision consistency: {p}", file=out)
+    else:
+        print("ok    precision consistency: PrecisionLevel rules equal the nominal levels in vocabularies.json", file=out)
     print(f"{'FAILED' if failures else 'PASSED'}: {len(files)} files checked, {failures} failure(s)", file=out)
     return 1 if failures else 0
 

@@ -1,4 +1,4 @@
-"""Tests for the UNISEP reference implementation (check A3)."""
+"""Tests for the UNISEP reference implementation."""
 import itertools
 
 import numpy as np

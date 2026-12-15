@@ -3,7 +3,6 @@ message: "If you use UNISEP, please cite it using the metadata from this file."
 title: "UNISEP: A Unified Sensor Placement Framework for Human Motion Capture and Wearables"
 type: software
 version: 0.2.0
-# Version DOI for 0.2.0: TBD (assigned by Zenodo on release; add it as `doi:` then).
 authors:
   - given-names: Julius
     family-names: Welzel

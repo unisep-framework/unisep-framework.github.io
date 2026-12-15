@@ -1,0 +1,13 @@
+{
+  "UNISEPPlacements": {
+    "IMU_Thigh": {
+      "SensorType": "IMU",
+      "BodySegment": "Thigh",
+      "Side": "right",
+      "Coordinates": [100, 50, 50],
+      "CoordinateUnits": "percent",
+      "MeasurementMethod": "tape_measure",
+      "PrecisionLevel": 2
+    }
+  }
+}

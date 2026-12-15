@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Check the global axis convention of the landmark table (check A5).
+"""Check the global axis convention of the landmark table.
 
 For every segment and side, the axis limits are parsed from
 anatomical_table.qmd and placed at approximate positions of a canonical body in
 the anatomical position (x = subject's right, y = anterior, z = superior; cm).
 A frame is built with the reference implementation (primary X, secondary Z;
-for the thorax the secondary Z vector is the longitudinal body axis, decision
-D1; Y completes the right-handed system). The check passes if every axis
+for the thorax the secondary Z vector is the longitudinal body axis, as in the
+formal definition; Y completes the right-handed system). The check passes if every axis
 points in its conventional direction (right / anterior / superior), the
 limits of every axis project with positive length onto the axis
 ((B − A) · e > 0), and the frame is right-handed (det = +1).
 
 The landmark positions are rough illustrative values used only to determine
 directions; they are not part of the standard. The primary/secondary choice is
-an assumption of this check, not a per-segment default (decision D6).
+an assumption of this check, not a per-segment default.
 
 Usage: python scripts/check_conventions.py   (exit code 1 on any violation)
 """
@@ -96,7 +96,7 @@ def main() -> int:
                   f"({sign}{'xyz'[dominant]}) | {'yes' if proj_ok else 'NO'} | {det:+.0f} | "
                   f"{'ok' if ok else 'VIOLATION'} |")
     print()
-    print(f"A5 RESULT: {'FAIL' if failures else 'PASS'} — {len(rows)} segment rows, {failures} violation(s)")
+    print(f"CONVENTION CHECK: {'FAIL' if failures else 'PASS'} — {len(rows)} segment rows, {failures} violation(s)")
     return 1 if failures else 0
 
 

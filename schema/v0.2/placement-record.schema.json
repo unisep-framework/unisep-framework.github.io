@@ -44,6 +44,22 @@
       "if": { "properties": { "MeasurementMethod": { "const": "other" } },
               "required": ["MeasurementMethod"] },
       "then": { "required": ["Description"] }
+    },
+    {
+      "if": { "properties": { "MeasurementMethod": { "const": "visual_estimate" } },
+              "required": ["MeasurementMethod"] },
+      "then": { "properties": { "PrecisionLevel": { "const": 1 } } }
+    },
+    {
+      "if": { "properties": { "MeasurementMethod": { "enum": ["tape_measure", "caliper"] } },
+              "required": ["MeasurementMethod"] },
+      "then": { "properties": { "PrecisionLevel": { "const": 2 } } }
+    },
+    {
+      "if": { "properties": { "MeasurementMethod": { "enum": ["digitizer_3d", "optical_motion_capture",
+                                                               "surface_scan_3d"] } },
+              "required": ["MeasurementMethod"] },
+      "then": { "properties": { "PrecisionLevel": { "const": 3 } } }
     }
   ],
   "additionalProperties": false

@@ -36,7 +36,7 @@ This website presents a unified framework for sensor placement in human motion c
 
 ## Introduction
 
-The proliferation of wearable sensors and monitoring technologies has created an urgent need for standardized sensor placement protocols. While existing standards like SENIAM address specific applications, there is no comprehensive framework that spans different sensing modalities and applications. We present a unified sensor placement standard that ensures reproducibility and transferability of human movement data across different recording systems and research domains.
+The proliferation of wearable sensors and monitoring technologies has created an urgent need for standardized sensor placement protocols. While existing standards like SENIAM address specific applications, there is no comprehensive framework that spans different sensing modalities and applications. We present a unified sensor placement framework that provides a common spatial language for documenting sensor positions, with the aim of making human movement data more reproducible and transferable across recording systems and research domains.
 
 At the heart of this framework, **the anatomical landmark table** provides a comprehensive list of palpable landmarks and their precise locations on the human body. These landmarks serve as reliable reference points for consistent sensor positioning across different applications and operators.
 
@@ -116,13 +116,19 @@ All segment coordinate systems follow one right-handed convention. In the anatom
 
 ### Formal definition
 
-For each segment, the landmark table specifies for each axis k ∈ {X, Y, Z} the landmark (or landmark midpoint) $A_k$ that defines 0 % and the landmark $B_k$ that defines 100 % of that axis. The unit vectors $e_X$, $e_Y$ and $e_Z$ form a right-handed orthonormal basis. The primary axis is the unit vector between its two landmarks. The second axis is obtained from its landmark pair — or, for the thorax, from the longitudinal axis of the body in the anatomical position — by removing the component parallel to the primary axis (Gram–Schmidt orthogonalization). The third axis is the cross product of the first two, taken in the order that makes the system right-handed. The normalized coordinate of a point $P$ along axis $k$ is
+All segment coordinate systems are right-handed and follow one orientation convention: in the anatomical position, X points to the subject's right, Y anteriorly and Z superiorly. For each axis, the landmark table names two landmarks (or landmark midpoints): one marks 0 % and the other 100 % of the axis, chosen so that the axis points in the conventional direction. The three axes are perpendicular to each other. The first axis runs from its 0 % landmark to its 100 % landmark. The second axis follows its own landmark pair and is then adjusted to be perpendicular to the first. For the thorax, the second axis follows the longitudinal axis of the body instead. The third axis is perpendicular to both.
 
-$$u_k(P) = 100\,\% \cdot \frac{(P - A_k)\cdot e_k}{(B_k - A_k)\cdot e_k},$$
+The coordinate of a sensor along an axis is its distance from the 0 % landmark, measured parallel to that axis, divided by the distance between the 0 % and the 100 % landmark along the same axis, and expressed as a percentage. Values below 0 % or above 100 % are admissible and denote positions beyond the landmarks. Because each axis has its own landmarks, a segment has no single origin. Where an axis is bounded by body surfaces rather than bony landmarks (e.g., the dorsal and palmar surfaces of the hand), these surface points take the place of the landmarks.
 
-that is, the projection of $P$ onto the axis, expressed as a percentage of the projected distance between the two limiting landmarks. Values outside 0–100 % are admissible and denote positions beyond the landmark limits. Because each axis has its own limiting landmarks, a segment has no single three-dimensional origin. Where an axis is bounded by body surfaces rather than bony landmarks (e.g., the dorsal and palmar surfaces of the hand at the midpoint between the styloid processes), these surface points take the role of $A_k$ and $B_k$.
+This construction follows the definition of anatomical frames from bony landmarks in biomechanics (Cappozzo et al., 1995; Wu et al., 2002, 2005). It can be evaluated programmatically whenever landmark positions are available, for example from motion capture or 3D scanning; for manual placement, the operator performs the same projection by measuring along the axes. A reference implementation is available in the [`unisep` Python package](https://github.com/unisep-framework/unisep-framework.github.io/tree/main/unisep) of the repository.
 
-A reference implementation of these definitions is available in the [`unisep` Python package](https://github.com/unisep-framework/unisep-framework.github.io/tree/main/unisep) of the repository.
+**Example (right lower leg).** X runs from the medial malleolus (0 %) to the lateral malleolus (100 %), Y from the popliteal fossa (0 %) to the patellar surface (100 %), and Z from the midpoint between the malleoli (0 %) to the patella (100 %). An IMU is attached to the anterior surface of the shank, 16 cm above the midpoint between the malleoli, in a participant whose distance from that midpoint to the patella is 40 cm; hence Z = 16 cm / 40 cm = 40 %. On the shin, the sensor lies approximately midway between the medial and lateral sides (X ≈ 50 %) and close to the front of the leg (Y ≈ 95 %). Its position is therefore recorded as (X, Y, Z) ≈ (50 %, 95 %, 40 %), with Z measured by tape measure and X and Y estimated visually.
+
+**Scaling to body size.** A sensor at Z = 50 % of the thigh lies midway between the midpoint of the femoral epicondyles and the greater trochanter: 21 cm above the epicondyles for a thigh length of 42 cm, and 18 cm for a thigh length of 36 cm. The same coordinate thus refers to the corresponding location in both participants; the metric distance is the coordinate multiplied by the individual landmark distance. This assumes proportional scaling, as do the 10–20 system and SENIAM.
+
+### Landmark identification
+
+Landmarks are identified by palpation of bony prominences, following the anatomical definitions in the [landmark table](anatomical_table.qmd) and established palpation guidelines (Van Sint Jan, 2007), with the participant in the anatomical position; if the anatomical position cannot be assumed, the posture is recorded. How the landmarks were identified is recorded in `LandmarkIdentification` (palpation, visual inspection, digitization or surrogate landmark), separately from the method used to measure the sensor position (`MeasurementMethod`). Inaccessible landmarks (e.g., covered by footwear) are replaced by documented surrogate landmarks (`SurrogateLandmarks`); coordinates that cannot be determined are reported as missing (`null`) rather than estimated.
 
 ### Placement Principles
 
@@ -130,9 +136,19 @@ Our unified placement scheme follows these core principles:
 
 1. Sensor placement must be reproducible by a human with defined precision
 2. Placement coordinates relate to anatomical landmarks of the relevant body part
-3. Landmarks define the origin, direction, and limits of axes
+3. Landmarks define the direction and the limits (0 % and 100 %) of each axis
 4. Sensor locations are reported as ratios of the axis limits
 5. Placement precision depends on landmarks, axes, and measurement method
+
+### Sensor placement protocol
+
+Each sensor location is specified in five steps:
+
+1. Identify the body segment and its coordinate system ([landmark table](anatomical_table.qmd)).
+2. Locate the limiting landmarks of each axis and record how they were identified (palpation, visual inspection, digitization or surrogate landmark).
+3. Determine the normalized coordinates of the sensor along each axis, either by measurement or by computation from digitized landmark positions ([formal definition](#formal-definition)).
+4. Record the measurement method, the resulting precision level and, if applicable, the placement standard followed.
+5. Store the placement record with the data, for example as a BIDS sidecar file ([reference schema](schema.qmd), [use cases](use_cases.qmd)).
 
 ### Precision Levels
 
@@ -150,7 +166,7 @@ We define three levels of placement precision:
    - Placement defined by 3D scanning body parts
    - Limited by scanner resolution and alignment ability
 
-These values are nominal classes that describe the intended resolution of each method; they are not empirically established accuracies, and their empirical calibration is planned. For a thigh segment of 40 cm, ±10 % corresponds to ±4 cm and ±5 % to ±2 cm along the longitudinal axis.
+These values are nominal classes that describe the intended resolution of each method; they are not empirically established accuracies, and their empirical calibration is planned. For a thigh segment of 40 cm, ±10 % corresponds to ±4 cm and ±5 % to ±2 cm along the longitudinal axis. Because displacements of surface EMG electrodes by 2–3 cm can change the signal amplitude by up to 50 % (Rainoldi et al., 2004), Level 2 or higher is recommended whenever EMG amplitudes are compared between sessions or participants.
 
 ### Standardized Annotation
 
@@ -173,7 +189,7 @@ The HED strings shown are illustrative. HED tags for sensor placement are being 
 
 A machine-readable reference schema for placement records and the controlled vocabularies are described on the [Schema & vocabularies](schema.qmd) page; worked examples for EMG-BIDS, a cross-modal foot setup and an ECG electrode are on the [Use cases](use_cases.qmd) page.
 
-This standardization framework represents a significant step toward improving data quality, reproducibility, and interoperability in human movement analysis, from clinical biomechanics to continuous health monitoring.
+The framework aims to improve data quality, reproducibility, and interoperability in human movement analysis, from clinical biomechanics to continuous health monitoring. Whether it improves the consistency of placement between operators has not yet been evaluated; a validation study with several operators is planned.
 
 ## Scope of version 0.2
 
@@ -181,11 +197,11 @@ UNISEP version 0.2 specifies the position of a sensor, electrode or marker on a 
 
 ## Sensor orientation — reporting recommendations (non-normative)
 
-Version 0.2 does not define a normative orientation convention. Until it does, report orientation as follows. (1) If a sensor is mounted with its axes nominally aligned with the segment axes, report the alignment as a signed axis mapping (e.g., sensor x → segment +Z, sensor y → segment −X) together with the precision of the alignment. (2) Otherwise, report the sensor-to-segment calibration procedure (static posture, functional movements or anatomical landmarks) following the ISB recommendations for IMU-based joint kinematics (Cereatti et al., 2024, <https://doi.org/10.1016/j.jbiomech.2024.112225>).
+Version 0.2 does not define a normative orientation convention. Until it does, report orientation as follows. (1) If a sensor is mounted with its axes nominally aligned with the segment axes, report the alignment as a signed axis mapping, that is, the rotation from the sensor axes, as labelled by the manufacturer, to the segment axes, restricted to signed permutations (e.g., sensor x → segment +Z, sensor y → segment −X). Because sensor and segment coordinate systems are both right-handed, the mapping has determinant +1, so the third axis follows from the other two (in the example, sensor z → segment −Y). Report the alignment tolerance in degrees. (2) Otherwise, report the sensor-to-segment calibration procedure (static posture, functional movements or anatomical landmarks) following the recommendations on sensor-to-segment alignment and on reporting in the ISB recommendations for IMU-based joint kinematics (Cereatti et al., 2024, <https://doi.org/10.1016/j.jbiomech.2024.112225>). Both recommendations refer to the segment coordinate systems defined here, so that a future orientation convention can extend the framework without changing the position definitions.
 
 ## Relationship to existing standards
 
-UNISEP is a compatibility layer — a common spatial language — and not a meta-standard. Within a single modality, the established domain standard takes precedence for the placement procedure: SENIAM or the muscle-specific literature for surface EMG electrodes, the 10–20 family of systems for scalp EEG, the ISB recommendations for joint kinematics, and the Mason–Likar configuration for exercise ECG. UNISEP is used (a) to encode placements made according to any of these standards in machine-readable form, recording the standard in `StandardReference`, and (b) to describe placements that no domain standard covers, in particular when sensors of different modalities on the same segment must be related to each other. Three rules apply. *Precedence:* where a high-density standard exists, it remains the primary description, and positions are stored in the format of the respective data standard (e.g., BIDS EEG). *Hierarchical coordinate systems:* electrode grids and arrays are described in a device-internal child coordinate system in millimetres, anchored in the UNISEP segment coordinate system (as in EMG-BIDS). *Graceful degradation:* where neither applies (e.g., single sensors on the fingers or the face), the sensor is described at segment level with the precision the measurement method allows, the precision level is recorded, and the anatomical sub-location is added as free text or HED annotation.
+UNISEP is a compatibility layer — a common spatial language — and not a meta-standard. Within a single modality, the established domain standard takes precedence for the placement procedure: SENIAM or the muscle-specific literature for surface EMG electrodes, the 10–20 family of systems for scalp EEG, the ISB recommendations for joint kinematics, and the Mason–Likar configuration for exercise ECG. UNISEP is used (a) to encode placements made according to any of these standards in machine-readable form, recording the standard in `StandardReference`, and (b) to describe placements that no domain standard covers, in particular when sensors of different modalities on the same segment must be related to each other. Three rules apply. *Precedence:* where a high-density standard exists, it remains the primary description, and positions are stored in the format of the respective data standard (e.g., BIDS EEG). *Mixed annotation:* electrode grids and arrays, as in HD-sEMG, are described in a device-internal child coordinate system in millimetres, anchored in the UNISEP segment coordinate system (as in EMG-BIDS); the same applies to an EEG cap relative to other sensors on the head. *Graceful degradation:* where neither applies (e.g., single sensors on the fingers or the face), the sensor is described at segment level with the precision the measurement method allows, the precision level is recorded, and the anatomical sub-location is added as free text or HED annotation.
 
 ### Head fiducials and the 10–20 system
 
@@ -212,7 +228,7 @@ UNISEP is a compatibility layer — a common spatial language — and not a meta
 | Placement record | Machine-readable description of one sensor position (see the reference schema) |
 | Surrogate landmark | Documented replacement for an inaccessible landmark (e.g., the heel counter of a shoe for the calcaneal tuberosity) |
 | Parent and child coordinate systems | A device-internal (child) coordinate system, e.g., of an electrode grid, anchored in an anatomical (parent) segment coordinate system |
-| Joint-marker rule | A joint marker is annotated in the coordinate system of the proximal segment |
+| Joint-marker and boundary rule | A joint marker, and any position on the boundary between two segments, is annotated in the coordinate system of the proximal segment, that is, the segment closer to the thorax (e.g., a respiration belt at the level of the xiphoid process in the thorax) |
 
 ## How to Contribute
 **Contributions**: We welcome contributions to this framework from the research community. Please submit your suggestions and feedback via the [GitHub repository](https://github.com/unisep-framework/unisep-framework.github.io) Issues section.
@@ -231,5 +247,4 @@ If you use UNISEP, please cite the framework using the metadata in [`CITATION.cf
 > Welzel, J., Jeung, S., Romijnders, R., Maetzler, W., Godbersen, L., & Shirazi, S. Y. *UNISEP: A Unified Sensor Placement Framework for Human Motion Capture and Wearables* (version 0.2.0). <https://unisep-framework.github.io>
 
 - Zenodo concept DOI (all versions): [10.5281/zenodo.14603935](https://doi.org/10.5281/zenodo.14603935)
-- Version DOI for 0.2.0: TBD
 - Preprint: [arXiv:2412.21159](https://doi.org/10.48550/arXiv.2412.21159)

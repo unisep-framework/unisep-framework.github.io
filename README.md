@@ -55,7 +55,6 @@ The same checks run in GitHub Actions on every push and pull request. The minima
 Please cite UNISEP using the metadata in [`CITATION.cff`](CITATION.cff) (GitHub: "Cite this repository").
 
 - Zenodo concept DOI (all versions): [10.5281/zenodo.14603935](https://doi.org/10.5281/zenodo.14603935)
-- Version DOI for 0.2.0: TBD
 - Preprint: [arXiv:2412.21159](https://doi.org/10.48550/arXiv.2412.21159)
 
 ## Contributing
