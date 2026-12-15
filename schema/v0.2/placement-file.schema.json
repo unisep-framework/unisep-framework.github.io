@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unisep-framework.github.io/schema/v0.2/placement-file.schema.json",
+  "title": "UNISEP placement file (reference schema, non-normative)",
+  "description": "Groups UNISEP placement records under one namespaced key, as a standalone file or inside a BIDS sidecar file; other keys are allowed.",
+  "type": "object",
+  "required": ["UNISEPVersion", "UNISEPPlacements"],
+  "properties": {
+    "UNISEPVersion": { "type": "string", "pattern": "^0\\.2\\.[0-9]+$" },
+    "UNISEPPlacements": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "placement-record.schema.json" }
+    }
+  }
+}

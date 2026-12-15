@@ -1,0 +1,9 @@
+{
+  "SensorType": "IMU",
+  "BodySegment": "Thigh",
+  "Side": "right",
+  "Coordinates": [100, 50, 50],
+  "CoordinateUnits": "percent",
+  "MeasurementMethod": "visual_estimate",
+  "PrecisionLevel": 3
+}
