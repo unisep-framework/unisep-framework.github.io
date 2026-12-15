@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>index</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -32,15 +38,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-40b9f65ab8db4e29d53104f620667ceb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-428e8ae5bcca35debf4c080962e62d03.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -73,18 +79,13 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    </a>
-  </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -98,6 +99,18 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Landmark table</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./placement_preview.html"> 
+<span class="menu-text">Placement preview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./use_cases.html"> 
+<span class="menu-text">Use cases</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./schema.html"> 
+<span class="menu-text">Schema &amp; vocabularies</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./authors.html"> 
 <span class="menu-text">Authors</span></a>
   </li>  
@@ -105,6 +118,7 @@ ul.task-list li input[type="checkbox"] {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -113,7 +127,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -127,16 +141,28 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#unified-placement-framework" id="toc-unified-placement-framework" class="nav-link" data-scroll-target="#unified-placement-framework">Unified Placement Framework</a>
   <ul class="collapse">
   <li><a href="#anatomical-coordinate-system" id="toc-anatomical-coordinate-system" class="nav-link" data-scroll-target="#anatomical-coordinate-system">Anatomical Coordinate System</a></li>
+  <li><a href="#axis-convention" id="toc-axis-convention" class="nav-link" data-scroll-target="#axis-convention">Axis convention</a></li>
+  <li><a href="#formal-definition" id="toc-formal-definition" class="nav-link" data-scroll-target="#formal-definition">Formal definition</a></li>
+  <li><a href="#landmark-identification" id="toc-landmark-identification" class="nav-link" data-scroll-target="#landmark-identification">Landmark identification</a></li>
   <li><a href="#placement-principles" id="toc-placement-principles" class="nav-link" data-scroll-target="#placement-principles">Placement Principles</a></li>
+  <li><a href="#sensor-placement-protocol" id="toc-sensor-placement-protocol" class="nav-link" data-scroll-target="#sensor-placement-protocol">Sensor placement protocol</a></li>
   <li><a href="#precision-levels" id="toc-precision-levels" class="nav-link" data-scroll-target="#precision-levels">Precision Levels</a></li>
   <li><a href="#standardized-annotation" id="toc-standardized-annotation" class="nav-link" data-scroll-target="#standardized-annotation">Standardized Annotation</a></li>
   </ul></li>
+  <li><a href="#scope-of-version-0.2" id="toc-scope-of-version-0.2" class="nav-link" data-scroll-target="#scope-of-version-0.2">Scope of version 0.2</a></li>
+  <li><a href="#sensor-orientation-reporting-recommendations-non-normative" id="toc-sensor-orientation-reporting-recommendations-non-normative" class="nav-link" data-scroll-target="#sensor-orientation-reporting-recommendations-non-normative">Sensor orientation — reporting recommendations (non-normative)</a></li>
+  <li><a href="#relationship-to-existing-standards" id="toc-relationship-to-existing-standards" class="nav-link" data-scroll-target="#relationship-to-existing-standards">Relationship to existing standards</a>
+  <ul class="collapse">
+  <li><a href="#head-fiducials-and-the-1020-system" id="toc-head-fiducials-and-the-1020-system" class="nav-link" data-scroll-target="#head-fiducials-and-the-1020-system">Head fiducials and the 10–20 system</a></li>
+  </ul></li>
+  <li><a href="#glossary" id="toc-glossary" class="nav-link" data-scroll-target="#glossary">Glossary</a></li>
   <li><a href="#how-to-contribute" id="toc-how-to-contribute" class="nav-link" data-scroll-target="#how-to-contribute">How to Contribute</a></li>
+  <li><a href="#how-to-cite" id="toc-how-to-cite" class="nav-link" data-scroll-target="#how-to-cite">How to cite</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
@@ -183,7 +209,7 @@ Note
 </section>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>The proliferation of wearable sensors and monitoring technologies has created an urgent need for standardized sensor placement protocols. While existing standards like SENIAM address specific applications, there is no comprehensive framework that spans different sensing modalities and applications. We present a unified sensor placement standard that ensures reproducibility and transferability of human movement data across different recording systems and research domains.</p>
+<p>The proliferation of wearable sensors and monitoring technologies has created an urgent need for standardized sensor placement protocols. While existing standards like SENIAM address specific applications, there is no comprehensive framework that spans different sensing modalities and applications. We present a unified sensor placement framework that provides a common spatial language for documenting sensor positions, with the aim of making human movement data more reproducible and transferable across recording systems and research domains.</p>
 <p>At the heart of this framework, <strong>the anatomical landmark table</strong> provides a comprehensive list of palpable landmarks and their precise locations on the human body. These landmarks serve as reliable reference points for consistent sensor positioning across different applications and operators.</p>
 <style>
 /* Style the button to appear as a box */
@@ -255,15 +281,42 @@ Note
 </div>
 </div>
 </section>
+<section id="axis-convention" class="level3">
+<h3 class="anchored" data-anchor-id="axis-convention">Axis convention</h3>
+<p>All segment coordinate systems follow one right-handed convention. In the anatomical position (upright stance, arms at the sides, palms facing forward), X points to the subject’s right, Y anteriorly and Z superiorly. For each axis, the landmark that defines 0 % and the landmark that defines 100 % are chosen so that the axis points in this direction. If the limits of an axis are exchanged, coordinates on that axis convert as u_new = 100 − u_old.</p>
+</section>
+<section id="formal-definition" class="level3">
+<h3 class="anchored" data-anchor-id="formal-definition">Formal definition</h3>
+<p>All segment coordinate systems are right-handed and follow one orientation convention: in the anatomical position, X points to the subject’s right, Y anteriorly and Z superiorly. For each axis, the landmark table names two landmarks (or landmark midpoints): one marks 0 % and the other 100 % of the axis, chosen so that the axis points in the conventional direction. The three axes are perpendicular to each other. The first axis runs from its 0 % landmark to its 100 % landmark. The second axis follows its own landmark pair and is then adjusted to be perpendicular to the first. For the thorax, the second axis follows the longitudinal axis of the body instead. The third axis is perpendicular to both.</p>
+<p>The coordinate of a sensor along an axis is its distance from the 0 % landmark, measured parallel to that axis, divided by the distance between the 0 % and the 100 % landmark along the same axis, and expressed as a percentage. Values below 0 % or above 100 % are admissible and denote positions beyond the landmarks. Because each axis has its own landmarks, a segment has no single origin. Where an axis is bounded by body surfaces rather than bony landmarks (e.g., the dorsal and palmar surfaces of the hand), these surface points take the place of the landmarks.</p>
+<p>This construction follows the definition of anatomical frames from bony landmarks in biomechanics (Cappozzo et al., 1995; Wu et al., 2002, 2005). It can be evaluated programmatically whenever landmark positions are available, for example from motion capture or 3D scanning; for manual placement, the operator performs the same projection by measuring along the axes. A reference implementation is available in the <a href="https://github.com/unisep-framework/unisep-framework.github.io/tree/main/unisep"><code>unisep</code> Python package</a> of the repository.</p>
+<p><strong>Example (right lower leg).</strong> X runs from the medial malleolus (0 %) to the lateral malleolus (100 %), Y from the popliteal fossa (0 %) to the patellar surface (100 %), and Z from the midpoint between the malleoli (0 %) to the patella (100 %). An IMU is attached to the anterior surface of the shank, 16 cm above the midpoint between the malleoli, in a participant whose distance from that midpoint to the patella is 40 cm; hence Z = 16 cm / 40 cm = 40 %. On the shin, the sensor lies approximately midway between the medial and lateral sides (X ≈ 50 %) and close to the front of the leg (Y ≈ 95 %). Its position is therefore recorded as (X, Y, Z) ≈ (50 %, 95 %, 40 %), with Z measured by tape measure and X and Y estimated visually.</p>
+<p><strong>Scaling to body size.</strong> A sensor at Z = 50 % of the thigh lies midway between the midpoint of the femoral epicondyles and the greater trochanter: 21 cm above the epicondyles for a thigh length of 42 cm, and 18 cm for a thigh length of 36 cm. The same coordinate thus refers to the corresponding location in both participants; the metric distance is the coordinate multiplied by the individual landmark distance. This assumes proportional scaling, as do the 10–20 system and SENIAM.</p>
+</section>
+<section id="landmark-identification" class="level3">
+<h3 class="anchored" data-anchor-id="landmark-identification">Landmark identification</h3>
+<p>Landmarks are identified by palpation of bony prominences, following the anatomical definitions in the <a href="./anatomical_table.html">landmark table</a> and established palpation guidelines (Van Sint Jan, 2007), with the participant in the anatomical position; if the anatomical position cannot be assumed, the posture is recorded. How the landmarks were identified is recorded in <code>LandmarkIdentification</code> (palpation, visual inspection, digitization or surrogate landmark), separately from the method used to measure the sensor position (<code>MeasurementMethod</code>). Inaccessible landmarks (e.g., covered by footwear) are replaced by documented surrogate landmarks (<code>SurrogateLandmarks</code>); coordinates that cannot be determined are reported as missing (<code>null</code>) rather than estimated.</p>
+</section>
 <section id="placement-principles" class="level3">
 <h3 class="anchored" data-anchor-id="placement-principles">Placement Principles</h3>
 <p>Our unified placement scheme follows these core principles:</p>
 <ol type="1">
 <li>Sensor placement must be reproducible by a human with defined precision</li>
 <li>Placement coordinates relate to anatomical landmarks of the relevant body part</li>
-<li>Landmarks define the origin, direction, and limits of axes</li>
+<li>Landmarks define the direction and the limits (0 % and 100 %) of each axis</li>
 <li>Sensor locations are reported as ratios of the axis limits</li>
 <li>Placement precision depends on landmarks, axes, and measurement method</li>
+</ol>
+</section>
+<section id="sensor-placement-protocol" class="level3">
+<h3 class="anchored" data-anchor-id="sensor-placement-protocol">Sensor placement protocol</h3>
+<p>Each sensor location is specified in five steps:</p>
+<ol type="1">
+<li>Identify the body segment and its coordinate system (<a href="./anatomical_table.html">landmark table</a>).</li>
+<li>Locate the limiting landmarks of each axis and record how they were identified (palpation, visual inspection, digitization or surrogate landmark).</li>
+<li>Determine the normalized coordinates of the sensor along each axis, either by measurement or by computation from digitized landmark positions (<a href="#formal-definition">formal definition</a>).</li>
+<li>Record the measurement method, the resulting precision level and, if applicable, the placement standard followed.</li>
+<li>Store the placement record with the data, for example as a BIDS sidecar file (<a href="./schema.html">reference schema</a>, <a href="./use_cases.html">use cases</a>).</li>
 </ol>
 </section>
 <section id="precision-levels" class="level3">
@@ -286,6 +339,7 @@ Note
 <li>Limited by scanner resolution and alignment ability</li>
 </ul></li>
 </ol>
+<p>These values are nominal classes that describe the intended resolution of each method; they are not empirically established accuracies, and their empirical calibration is planned. For a thigh segment of 40 cm, ±10 % corresponds to ±4 cm and ±5 % to ±2 cm along the longitudinal axis. Because displacements of surface EMG electrodes by 2–3 cm can change the signal amplitude by up to 50 % (Rainoldi et al., 2004), Level 2 or higher is recommended whenever EMG amplitudes are compared between sessions or participants.</p>
 </section>
 <section id="standardized-annotation" class="level3">
 <h3 class="anchored" data-anchor-id="standardized-annotation">Standardized Annotation</h3>
@@ -300,19 +354,145 @@ Note
 <p>This framework does not prescribe specific annotation formats; different standards and specification can use the principles to develop their own. However, this framework is designed to be compatible with existing data sharing standards such as <a href="https://bids.neuroimaging.io/">Brain Imaging Data Structure (BIDS)</a> and <a href="https://www.hedtags.org/">Hierarchical Event Descriptors (HED)</a>. Specifically, using this framework would provide precise details for the sensor placement as described in <a href="https://bids-specification.readthedocs.io/en/stable/modality-specific-files/motion.html">Motion-BIDS</a>.</p>
 <p>An exemplar annotation following the general HED instructions can be represented as:</p>
 <pre><code>(Body-part, (X-position/#, Y-position/#, Z-position/#), Precision)</code></pre>
-<p>(note that the exact HED tags are under development under <a href="https://www.hedtags.org/display_hed_prerelease.html?schema=slam_prerelease">HED-SLAM</a>)</p>
-<p>This standardization framework represents a significant step toward improving data quality, reproducibility, and interoperability in human movement analysis, from clinical biomechanics to continuous health monitoring.</p>
+<p>The HED strings shown are illustrative. HED tags for sensor placement are being developed in the <a href="https://www.hedtags.org/display_hed_prerelease.html?schema=slam_prerelease">HED-SLAM</a> library schema and are not part of version 0.2.</p>
+<p>A machine-readable reference schema for placement records and the controlled vocabularies are described on the <a href="./schema.html">Schema &amp; vocabularies</a> page; worked examples for EMG-BIDS, a cross-modal foot setup and an ECG electrode are on the <a href="./use_cases.html">Use cases</a> page.</p>
+<p>The framework aims to improve data quality, reproducibility, and interoperability in human movement analysis, from clinical biomechanics to continuous health monitoring. Whether it improves the consistency of placement between operators has not yet been evaluated; a validation study with several operators is planned.</p>
 </section>
+</section>
+<section id="scope-of-version-0.2" class="level2">
+<h2 class="anchored" data-anchor-id="scope-of-version-0.2">Scope of version 0.2</h2>
+<p>UNISEP version 0.2 specifies the position of a sensor, electrode or marker on a body segment at the time of placement (static, nominal placement). It does not specify sensor orientation, for which reporting recommendations are given below. It does not model the displacement of sensors relative to the underlying bone during movement, such as soft-tissue artefact or slippage, which is a property of the recording rather than of the placement description. Its segment-level granularity is not intended to replace established high-density schemes, such as the 10–20 family of systems for scalp EEG, to which UNISEP defers.</p>
+</section>
+<section id="sensor-orientation-reporting-recommendations-non-normative" class="level2">
+<h2 class="anchored" data-anchor-id="sensor-orientation-reporting-recommendations-non-normative">Sensor orientation — reporting recommendations (non-normative)</h2>
+<p>Version 0.2 does not define a normative orientation convention. Until it does, report orientation as follows. (1) If a sensor is mounted with its axes nominally aligned with the segment axes, report the alignment as a signed axis mapping, that is, the rotation from the sensor axes, as labelled by the manufacturer, to the segment axes, restricted to signed permutations (e.g., sensor x → segment +Z, sensor y → segment −X). Because sensor and segment coordinate systems are both right-handed, the mapping has determinant +1, so the third axis follows from the other two (in the example, sensor z → segment −Y). Report the alignment tolerance in degrees. (2) Otherwise, report the sensor-to-segment calibration procedure (static posture, functional movements or anatomical landmarks) following the recommendations on sensor-to-segment alignment and on reporting in the ISB recommendations for IMU-based joint kinematics (Cereatti et al., 2024, <a href="https://doi.org/10.1016/j.jbiomech.2024.112225" class="uri">https://doi.org/10.1016/j.jbiomech.2024.112225</a>). Both recommendations refer to the segment coordinate systems defined here, so that a future orientation convention can extend the framework without changing the position definitions.</p>
+</section>
+<section id="relationship-to-existing-standards" class="level2">
+<h2 class="anchored" data-anchor-id="relationship-to-existing-standards">Relationship to existing standards</h2>
+<p>UNISEP is a compatibility layer — a common spatial language — and not a meta-standard. Within a single modality, the established domain standard takes precedence for the placement procedure: SENIAM or the muscle-specific literature for surface EMG electrodes, the 10–20 family of systems for scalp EEG, the ISB recommendations for joint kinematics, and the Mason–Likar configuration for exercise ECG. UNISEP is used (a) to encode placements made according to any of these standards in machine-readable form, recording the standard in <code>StandardReference</code>, and (b) to describe placements that no domain standard covers, in particular when sensors of different modalities on the same segment must be related to each other. Three rules apply. <em>Precedence:</em> where a high-density standard exists, it remains the primary description, and positions are stored in the format of the respective data standard (e.g., BIDS EEG). <em>Mixed annotation:</em> electrode grids and arrays, as in HD-sEMG, are described in a device-internal child coordinate system in millimetres, anchored in the UNISEP segment coordinate system (as in EMG-BIDS); the same applies to an EEG cap relative to other sensors on the head. <em>Graceful degradation:</em> where neither applies (e.g., single sensors on the fingers or the face), the sensor is described at segment level with the precision the measurement method allows, the precision level is recorded, and the anatomical sub-location is added as free text or HED annotation.</p>
+<section id="head-fiducials-and-the-1020-system" class="level3">
+<h3 class="anchored" data-anchor-id="head-fiducials-and-the-1020-system">Head fiducials and the 10–20 system</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>UNISEP fiducial</th>
+<th>10–20 / BIDS EEG</th>
+<th>Relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nasion</td>
+<td>Nz (10–20); NAS (BIDS)</td>
+<td>Same landmark</td>
+</tr>
+<tr class="even">
+<td>Inion</td>
+<td>Iz (10–20)</td>
+<td>Same landmark</td>
+</tr>
+<tr class="odd">
+<td>Left/right helix–tragus junction (LHJ, RHJ)</td>
+<td>Left/right preauricular point (LPA, RPA)</td>
+<td>Not identical: the preauricular point lies anterior to the tragus; do not substitute without documenting it</td>
+</tr>
+<tr class="even">
+<td>Vertex</td>
+<td>≈ Cz</td>
+<td>Cz is defined by arc proportions; approximately coincident in upright head posture, not identical by definition</td>
+</tr>
+<tr class="odd">
+<td>Midpoint between the mastoid processes (MMP)</td>
+<td>—</td>
+<td>No 10–20 counterpart</td>
+</tr>
+</tbody>
+</table>
+<p>10–20 positions are proportions along curved scalp arcs, whereas UNISEP coordinates are projections onto straight axes; individual electrode positions therefore cannot be converted exactly between the two systems.</p>
+</section>
+</section>
+<section id="glossary" class="level2">
+<h2 class="anchored" data-anchor-id="glossary">Glossary</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anatomical position</td>
+<td>Upright stance, arms at the sides, palms facing forward; reference posture for all axis directions</td>
+</tr>
+<tr class="even">
+<td>Landmark (fiducial)</td>
+<td>Palpable anatomical point used to define axes and their limits</td>
+</tr>
+<tr class="odd">
+<td>Segment coordinate system</td>
+<td>Three orthogonal, right-handed axes defined for one body segment by its landmarks</td>
+</tr>
+<tr class="even">
+<td>Axis limits</td>
+<td>The landmarks (or surface points) that define 0 % and 100 % of an axis</td>
+</tr>
+<tr class="odd">
+<td>Normalized coordinate</td>
+<td>Position along an axis as a percentage of the projected distance between its limits; values outside 0–100 % are admissible</td>
+</tr>
+<tr class="even">
+<td>Precision level</td>
+<td>Nominal resolution class of the measurement method (Level 1–3)</td>
+</tr>
+<tr class="odd">
+<td>Placement record</td>
+<td>Machine-readable description of one sensor position (see the reference schema)</td>
+</tr>
+<tr class="even">
+<td>Surrogate landmark</td>
+<td>Documented replacement for an inaccessible landmark (e.g., the heel counter of a shoe for the calcaneal tuberosity)</td>
+</tr>
+<tr class="odd">
+<td>Parent and child coordinate systems</td>
+<td>A device-internal (child) coordinate system, e.g., of an electrode grid, anchored in an anatomical (parent) segment coordinate system</td>
+</tr>
+<tr class="even">
+<td>Joint-marker and boundary rule</td>
+<td>A joint marker, and any position on the boundary between two segments, is annotated in the coordinate system of the proximal segment, that is, the segment closer to the thorax (e.g., a respiration belt at the level of the xiphoid process in the thorax)</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="how-to-contribute" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-contribute">How to Contribute</h2>
-<p><strong>Contributions</strong>: We welcome contributions to this framework from the research community. Please submit your suggestions and feedback via the <a href="https://github.com/human-sensor-placement/human-sensor-placement.github.io">GitHub repository</a> Issues section.</p>
+<p><strong>Contributions</strong>: We welcome contributions to this framework from the research community. Please submit your suggestions and feedback via the <a href="https://github.com/unisep-framework/unisep-framework.github.io">GitHub repository</a> Issues section.</p>
 <p>There are specific areas where we seek contributions:</p>
 <ul>
 <li>Standard vocabulary and communication formats through BIDS, HED, and other specifications</li>
 <li>Validation studies for inter-operator reliability assessment</li>
 <li>Mappings between this framework and existing standards (such as SENIAM)</li>
 <li>Software tools for coordinate calculation and placement visualization</li>
+</ul>
+</section>
+<section id="how-to-cite" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-cite">How to cite</h2>
+<p>If you use UNISEP, please cite the framework using the metadata in <a href="https://github.com/unisep-framework/unisep-framework.github.io/blob/main/CITATION.cff"><code>CITATION.cff</code></a> of the repository:</p>
+<blockquote class="blockquote">
+<p>Welzel, J., Jeung, S., Romijnders, R., Maetzler, W., Godbersen, L., &amp; Shirazi, S. Y. <em>UNISEP: A Unified Sensor Placement Framework for Human Motion Capture and Wearables</em> (version 0.2.0). <a href="https://unisep-framework.github.io" class="uri">https://unisep-framework.github.io</a></p>
+</blockquote>
+<ul>
+<li>Zenodo concept DOI (all versions): <a href="https://doi.org/10.5281/zenodo.14603935">10.5281/zenodo.14603935</a></li>
+<li>Preprint: <a href="https://doi.org/10.48550/arXiv.2412.21159">arXiv:2412.21159</a></li>
 </ul>
 
 
@@ -397,7 +577,8 @@ Note
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -406,8 +587,69 @@ Note
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -421,6 +663,7 @@ Note
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -583,44 +826,54 @@ Note
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -718,6 +971,9 @@ Note
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Anatomical Table</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -32,15 +38,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-40b9f65ab8db4e29d53104f620667ceb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-428e8ae5bcca35debf4c080962e62d03.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -73,18 +79,13 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    </a>
-  </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -98,6 +99,18 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Landmark table</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./placement_preview.html"> 
+<span class="menu-text">Placement preview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./use_cases.html"> 
+<span class="menu-text">Use cases</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./schema.html"> 
+<span class="menu-text">Schema &amp; vocabularies</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./authors.html"> 
 <span class="menu-text">Authors</span></a>
   </li>  
@@ -105,6 +118,7 @@ ul.task-list li input[type="checkbox"] {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -112,11 +126,17 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#axis-convention" id="toc-axis-convention" class="nav-link active" data-scroll-target="#axis-convention">Axis convention</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -149,6 +169,10 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>From <a href="https://doi.org/10.3390/data7100136">Warmerdam et. al.&nbsp;2022</a></figcaption>
 </figure>
 </div>
+<section id="axis-convention" class="level2">
+<h2 class="anchored" data-anchor-id="axis-convention">Axis convention</h2>
+<p>All segment coordinate systems follow one right-handed convention. In the anatomical position (upright stance, arms at the sides, palms facing forward), X points to the subject’s right, Y anteriorly and Z superiorly. For each axis, the landmark that defines 0 % and the landmark that defines 100 % are chosen so that the axis points in this direction. If the limits of an axis are exchanged, coordinates on that axis convert as u_new = 100 − u_old.</p>
+<p>Each axis is written as <code>A (0 %) → B (100 %)</code>: the axis points from the 0 % landmark A to the 100 % landmark B. See the <a href="./index.html#formal-definition">formal definition</a> for how coordinates are computed.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 4%">
@@ -182,8 +206,8 @@ ul.task-list li input[type="checkbox"] {
 <td>Head</td>
 <td>The upper part of the human body, or the front or upper part of the body of an animal, typically separated from the rest of the body by a neck, and containing the brain, mouth, and sense organs.</td>
 <td>The structure superior to the neck, encasing the brain, eyes, ears, nose, and mouth. It is demarcated by the skull, which separates the head from the neck at the base of the skull.</td>
-<td><strong>Nasion</strong><br><strong>Inion</strong><br>Left Helix-Tragus Junction (<strong>LHJ</strong>)<br>Right Helix-Tragus Junction(<strong>RHJ</strong>)<br><strong>Vertex</strong><br>Midpoint between Mastoid processs(<strong>MMP</strong>)</td>
-<td><strong>X:</strong> LHJ → RHJ<br><strong>Y:</strong> Inion → Nasion<br><strong>Z:</strong> MMP → Vertex</td>
+<td><strong>Nasion</strong><br><strong>Inion</strong><br>Left Helix-Tragus Junction (<strong>LHJ</strong>)<br>Right Helix-Tragus Junction (<strong>RHJ</strong>)<br><strong>Vertex</strong><br>Midpoint between Mastoid processes (<strong>MMP</strong>)</td>
+<td><strong>X:</strong> LHJ (0 %) → RHJ (100 %)<br><strong>Y:</strong> Inion (0 %) → Nasion (100 %)<br><strong>Z:</strong> MMP (0 %) → Vertex (100 %)</td>
 <td>1. (50, 0, 50)</td>
 <td>1. (100, 100, 80)<br>2. (0, 100, 80)<br>3. (100, 10, 80)<br>4. (0, 10, 80)</td>
 <td><img src="pics/ilustrations/1_head.jpeg" class="img-fluid" alt="Head"></td>
@@ -194,8 +218,8 @@ ul.task-list li input[type="checkbox"] {
 <td>Neck</td>
 <td>The part of the body connecting the head to the torso, containing the cervical spine and vital pathways of nerves, blood vessels, and the airway.</td>
 <td>The anatomical region bounded by the base of the skull, and the clavicles inferiorly, containing vital structures such as the cervical vertebrae, spinal cord, carotid arteries, and trachea.</td>
-<td>C7 vertebra (<strong>C7</strong>)<br> Suprasternal Notch (<strong>Jugular Notch</strong>)<br> Left Mastoid process(<strong>LMP</strong>)<br>Right Mastoid process (<strong>RMP</strong>)<br>Midpoint between Mastoid processs(<strong>MMP</strong>)</td>
-<td><strong>X:</strong> LMP → RMP<br><strong>Y:</strong> C7 → Jugular Notch<br><strong>Z:</strong> C7 → MMP</td>
+<td>C7 vertebra (<strong>C7</strong>)<br> Suprasternal Notch (<strong>Jugular Notch</strong>)<br> Left Mastoid process (<strong>LMP</strong>)<br>Right Mastoid process (<strong>RMP</strong>)<br>Midpoint between Mastoid processes (<strong>MMP</strong>)</td>
+<td><strong>X:</strong> LMP (0 %) → RMP (100 %)<br><strong>Y:</strong> C7 (0 %) → Jugular Notch (100 %)<br><strong>Z:</strong> C7 (0 %) → MMP (100 %)</td>
 <td>n/a</td>
 <td>n/a</td>
 <td><img src="pics/ilustrations/neck.jpeg" class="img-fluid" alt="Neck"></td>
@@ -206,10 +230,10 @@ ul.task-list li input[type="checkbox"] {
 <td>Torso-chest</td>
 <td>The body excluding the head and neck and limbs.</td>
 <td>The upper part of the torso, extending from the base of the neck to the diaphragm. It’s framed by the rib cage, which includes the ribs, sternum, and thoracic vertebrae. The thorax houses vital organs such as the heart and lungs.</td>
-<td>Left Acromion Process (<strong>LAP</strong>)<br>Right Acromion Process(<strong>RAP</strong>)<br>C7 vertebra (<strong>C7</strong>)<br><strong>Xiphoid Process</strong></td>
-<td><strong>X:</strong> LAP → RAP<br><strong>Y:</strong> C7 → Xiphoid Process (shorter axis)<br><strong>Z:</strong> C7 → Xiphoid Process (longer axis)</td>
-<td>2. (50, 100, 70)</td>
-<td>5. (50, 100, 70)<br>A.(100, 100, 30) <br>B.(0, 100, 30)</td>
+<td>Left Acromion Process (<strong>LAP</strong>)<br>Right Acromion Process (<strong>RAP</strong>)<br>C7 vertebra (<strong>C7</strong>)<br><strong>Xiphoid Process</strong>: the most caudal point of the sternum (xiphoid tip; PX in the ISB recommendations)</td>
+<td><strong>X:</strong> LAP (0 %) → RAP (100 %)<br><strong>Y:</strong> C7 (0 %, posterior) → xiphoid process (100 %, anterior); antero-posterior: perpendicular to X and Z, with 0 % and 100 % at the depth of the two landmarks<br><strong>Z:</strong> xiphoid process (0 %) → C7 (100 %); cranio-caudal: along the longitudinal axis of the body in the anatomical position, orthogonalized with respect to X, with 0 % and 100 % at the level of the two landmarks</td>
+<td>2. (50, 100, 30)</td>
+<td>5. (50, 100, 30)<br>A.(100, 100, 70) <br>B.(0, 100, 70)</td>
 <td><img src="pics/ilustrations/2_torso-chest.jpeg" class="img-fluid" alt="Torso"></td>
 <td style="text-align: right;"></td>
 </tr>
@@ -218,8 +242,8 @@ ul.task-list li input[type="checkbox"] {
 <td>Abdomen</td>
 <td>The body excluding the head and neck and limbs.</td>
 <td>The lower part of the torso, situated between the thorax and the pelvis. It is bounded superiorly by the diaphragm and inferiorly by the pelvic girdle. The abdomen contains important digestive, urinary, and reproductive organs, and is supported by various abdominal muscles.</td>
-<td>Umbilicus (<strong>Navel</strong>)<br>Left Anterior Superior Iliac Spine (<strong>Left ASIS</strong>)<br>Right Anterior Superior Iliac Spine (<strong>Right ASIS</strong>)<br> Posterior Superior Iliac Spine (<strong>PSIS</strong>)<br> <strong>Xiphoid Process</strong></td>
-<td><strong>X:</strong> Left ASIS → Right ASIS<br><strong>Y:</strong> midpoint ASIS → midpoint PSIS<br><strong>Z:</strong> Navel → Xiphoid Process</td>
+<td>Umbilicus (<strong>Navel</strong>)<br>Left Anterior Superior Iliac Spine (<strong>Left ASIS</strong>)<br>Right Anterior Superior Iliac Spine (<strong>Right ASIS</strong>)<br> Posterior Superior Iliac Spine (<strong>PSIS</strong>)<br> <strong>Xiphoid Process</strong>: the most caudal point of the sternum (xiphoid tip)</td>
+<td><strong>X:</strong> Left ASIS (0 %) → Right ASIS (100 %)<br><strong>Y:</strong> midpoint of the PSIS (0 %) → midpoint of the ASIS (100 %)<br><strong>Z:</strong> Navel (0 %) → Xiphoid Process (100 %)</td>
 <td>n/a</td>
 <td>n/a</td>
 <td><img src="pics/ilustrations/3_abdomen.jpeg" class="img-fluid" alt="Abdomen"></td>
@@ -231,9 +255,9 @@ ul.task-list li input[type="checkbox"] {
 <td>The distal portion of the upper extremity. It consists of the carpus, metacarpus, and digits.</td>
 <td>The terminal part of the forearm, beginning at the wrist joint (where the radius and ulna meet the carpal bones) and extending to the fingertips, including the carpus, metacarpus, and phalanges.</td>
 <td>Radial Styloid Process (<strong>RSP</strong>)<br> Ulnar Styloid Process (<strong>USP</strong>)<br> Third Metacarpophalangeal Joint (<strong>MCP</strong>): The knuckle of the middle finger</td>
-<td><strong>X:</strong> RSP → USP<br><strong>Y:</strong> Dorsal → Palmar surface at the midpoint RSP-USP<br><strong>Z:</strong> MCP → midpoint RSP-USP</td>
+<td><strong>X:</strong> USP (0 %) → RSP (100 %)<br><strong>Y:</strong> Dorsal surface (0 %) → palmar surface (100 %) at the midpoint RSP-USP<br><strong>Z:</strong> MCP (0 %) → midpoint RSP-USP (100 %)</td>
 <td>n/a</td>
-<td>10. (100, 50, 50)</td>
+<td>10. (0, 50, 50)</td>
 <td><img src="pics/ilustrations/4_right_hand.jpeg" class="img-fluid" alt="Right Hand"></td>
 <td style="text-align: right;"></td>
 </tr>
@@ -243,9 +267,9 @@ ul.task-list li input[type="checkbox"] {
 <td>The distal portion of the upper extremity. It consists of the carpus, metacarpus, and digits.</td>
 <td>The terminal part of the forearm, beginning at the wrist joint (where the radius and ulna meet the carpal bones) and extending to the fingertips, including the carpus, metacarpus, and phalanges.</td>
 <td>Radial Styloid Process (<strong>RSP</strong>)<br> Ulnar Styloid Process (<strong>USP</strong>)<br> Third Metacarpophalangeal Joint (<strong>MCP</strong>): The knuckle of the middle finger</td>
-<td><strong>X:</strong> USP → RSP<br><strong>Y:</strong> Dorsal → Palmar surface at the midpoint RSP-USP<br><strong>Z:</strong> MCP → midpoint RSP-USP</td>
+<td><strong>X:</strong> RSP (0 %) → USP (100 %)<br><strong>Y:</strong> Dorsal surface (0 %) → palmar surface (100 %) at the midpoint RSP-USP<br><strong>Z:</strong> MCP (0 %) → midpoint RSP-USP (100 %)</td>
 <td>n/a</td>
-<td>11. (0, 50, 50)</td>
+<td>11. (100, 50, 50)</td>
 <td><img src="pics/ilustrations/5_left_hand.jpeg" class="img-fluid" alt="Left Hand"></td>
 <td style="text-align: right;"></td>
 </tr>
@@ -255,7 +279,7 @@ ul.task-list li input[type="checkbox"] {
 <td>Portion of arm between shoulder and elbow.</td>
 <td>The segment between the shoulder and elbow, outlined by the humerus bone. It starts at the glenohumeral joint and ends at the elbow joint where the humerus meets the radius and ulna.</td>
 <td><strong>Acromion</strong><br> Medial Humerus Epicondyle (<strong>MHE</strong>)<br> Lateral Humerus Epicondyle (<strong>LHE</strong>)<br>Posterior Elbow (<strong>Olecranon Process</strong>)<br> <strong>Cubital Fossa</strong></td>
-<td><strong>X:</strong> MHE → LHE<br><strong>Y:</strong> Olecranon Process → Cubital Fossa<br><strong>Z:</strong> midpoint MHE-LHE → Acromion</td>
+<td><strong>X:</strong> MHE (0 %) → LHE (100 %)<br><strong>Y:</strong> Olecranon Process (0 %) → Cubital Fossa (100 %)<br><strong>Z:</strong> midpoint MHE-LHE (0 %) → Acromion (100 %)</td>
 <td>3. (100, 50, 70)</td>
 <td>6. (100, 50, 70) <br> C. (100, 50, 0)</td>
 <td><img src="pics/ilustrations/6_right_upper_arm.jpeg" class="img-fluid" alt="Right Upper-arm"></td>
@@ -267,7 +291,7 @@ ul.task-list li input[type="checkbox"] {
 <td>Portion of arm between shoulder and elbow.</td>
 <td>The segment between the shoulder and elbow, outlined by the humerus bone. It starts at the glenohumeral joint and ends at the elbow joint where the humerus meets the radius and ulna.</td>
 <td><strong>Acromion</strong><br> Medial Humerus Epicondyle (<strong>MHE</strong>)<br> Lateral Humerus Epicondyle (<strong>LHE</strong>)<br>Posterior Elbow (<strong>Olecranon Process</strong>)<br> <strong>Cubital Fossa</strong></td>
-<td><strong>X:</strong> MHE → LHE<br><strong>Y:</strong> Olecranon Process → Cubital Fossa<br><strong>Z:</strong> midpoint MHE-LHE → Acromion</td>
+<td><strong>X:</strong> LHE (0 %) → MHE (100 %)<br><strong>Y:</strong> Olecranon Process (0 %) → Cubital Fossa (100 %)<br><strong>Z:</strong> midpoint MHE-LHE (0 %) → Acromion (100 %)</td>
 <td>4. (0, 50, 70)</td>
 <td>7. (0, 50, 50) <br> D. (0, 50, 0)</td>
 <td><img src="pics/ilustrations/7_left_upper_arm.jpeg" class="img-fluid" alt="Left Upper-arm"></td>
@@ -279,9 +303,9 @@ ul.task-list li input[type="checkbox"] {
 <td>Lower part of the arm between the elbow and wrist.</td>
 <td>Extends from the elbow to the wrist, demarcated by the radius and ulna. Begins at the elbow joint and ends at the wrist joint.</td>
 <td>Radial Styloid Process (<strong>RSP</strong>)<br> Ulnar Styloid Process (<strong>USP</strong>)<br> Lateral Humerus Epicondyle (<strong>LHE</strong>)<br> Posterior Elbow (<strong>Olecranon Process</strong>)<br> <strong>Cubital Fossa</strong></td>
-<td><strong>X:</strong> RSP → USP<br><strong>Y:</strong> Right-hand rule (limits: Olecranon Process → Cubital Fossa)<br><strong>Z:</strong> midpoint RSP-USP → LHE</td>
-<td>5. (100, 50, 30)</td>
-<td>8. (100, 50, 70) <br> E. (50, 100, 0)</td>
+<td><strong>X:</strong> USP (0 %) → RSP (100 %)<br><strong>Y:</strong> olecranon (0 %) → cubital fossa (100 %); direction completes the right-handed system<br><strong>Z:</strong> midpoint RSP-USP (0 %) → LHE (100 %)</td>
+<td>5. (0, 50, 30)</td>
+<td>8. (0, 50, 70) <br> E. (50, 100, 0)</td>
 <td><img src="pics/ilustrations/8_right_forearm.jpeg" class="img-fluid" alt="Right Forearm"></td>
 <td style="text-align: right;"></td>
 </tr>
@@ -291,9 +315,9 @@ ul.task-list li input[type="checkbox"] {
 <td>Lower part of the arm between the elbow and wrist.</td>
 <td>Extends from the elbow to the wrist, demarcated by the radius and ulna. Begins at the elbow joint and ends at the wrist joint.</td>
 <td>Radial Styloid Process (<strong>RSP</strong>)<br> Ulnar Styloid Process (<strong>USP</strong>)<br> Lateral Humerus Epicondyle (<strong>LHE</strong>)<br> Posterior Elbow (<strong>Olecranon Process</strong>)<br> <strong>Cubital Fossa</strong></td>
-<td><strong>X:</strong> USP → RSP<br><strong>Y:</strong> Right-hand rule (limits: Olecranon Process → Cubital Fossa)<br><strong>Z:</strong> midpoint RSP-USP → LHE</td>
-<td>6. (0, 50, 30)</td>
-<td>9. (0, 50, 50) <br> E. (50, 100, 0)</td>
+<td><strong>X:</strong> RSP (0 %) → USP (100 %)<br><strong>Y:</strong> olecranon (0 %) → cubital fossa (100 %); direction completes the right-handed system<br><strong>Z:</strong> midpoint RSP-USP (0 %) → LHE (100 %)</td>
+<td>6. (100, 50, 30)</td>
+<td>9. (100, 50, 50) <br> F. (50, 100, 0)</td>
 <td><img src="pics/ilustrations/9_left_forearm.jpeg" class="img-fluid" alt="Left Forearm"></td>
 <td style="text-align: right;"></td>
 </tr>
@@ -303,7 +327,7 @@ ul.task-list li input[type="checkbox"] {
 <td>Upper part of the leg between hip and knee.</td>
 <td>The part of the lower limb extending from the hip to the knee, primarily composed of the femur. It starts at the hip joint (where the femur connects with the pelvic girdle) and ends at the knee joint.</td>
 <td><strong>Greater Trochanter</strong><br> Femur Medial Epicondyle (<strong>FME</strong>)<br> Femur Lateral Epicondyle (<strong>FLE</strong>)<br> Patellar Anterior Surface <br> Back of the knee (<strong>Popliteal Fossa</strong>)</td>
-<td><strong>X:</strong> FME → FLE<br><strong>Y:</strong> Popliteal Fossa → Patellar Anterior Surface<br><strong>Z:</strong> midpoint FME-FLE → Greater Trochanter</td>
+<td><strong>X:</strong> FME (0 %) → FLE (100 %)<br><strong>Y:</strong> Popliteal Fossa (0 %) → Patellar Anterior Surface (100 %)<br><strong>Z:</strong> midpoint FME-FLE (0 %) → Greater Trochanter (100 %)</td>
 <td>7. (100, 50, 50)</td>
 <td>12. (100, 50, 50)</td>
 <td><img src="pics/ilustrations/10_right_thigh.jpeg" class="img-fluid" alt="Right Thigh"></td>
@@ -315,7 +339,7 @@ ul.task-list li input[type="checkbox"] {
 <td>Upper part of the leg between hip and knee.</td>
 <td>The part of the lower limb extending from the hip to the knee, primarily composed of the femur. It starts at the hip joint (where the femur connects with the pelvic girdle) and ends at the knee joint.</td>
 <td><strong>Greater Trochanter</strong><br> Femur Medial Epicondyle (<strong>FME</strong>)<br> Femur Lateral Epicondyle (<strong>FLE</strong>)<br> Patellar Anterior Surface <br> Back of the knee (<strong>Popliteal Fossa</strong>)</td>
-<td><strong>X:</strong> FLE → FME<br><strong>Y:</strong> Popliteal Fossa → Patellar Anterior Surface<br><strong>Z:</strong> midpoint FME-FLE → Greater Trochanter</td>
+<td><strong>X:</strong> FLE (0 %) → FME (100 %)<br><strong>Y:</strong> Popliteal Fossa (0 %) → Patellar Anterior Surface (100 %)<br><strong>Z:</strong> midpoint FME-FLE (0 %) → Greater Trochanter (100 %)</td>
 <td>8. (0, 50, 50)</td>
 <td>13. (0, 50, 50)</td>
 <td><img src="pics/ilustrations/11_left_thigh.jpeg" class="img-fluid" alt="Left Thigh"></td>
@@ -327,7 +351,7 @@ ul.task-list li input[type="checkbox"] {
 <td>The part of the leg between the knee and the ankle.</td>
 <td>Calf: The posterior segment of the lower leg, from the knee to the ankle. The calf muscles (gastrocnemius and soleus) overlay the tibia and fibula, starting below the knee joint and extending to the ankle. Shin: The anterior part of the lower leg, starting just below the knee joint and extending to the ankle. It primarily involves the tibia.</td>
 <td>Lateral Malleolus (<strong>LM</strong>)<br> Medial Malleolus (<strong>MM</strong>)<br> <strong>Patellar Anterior Surface</strong> <br> Back of the knee (<strong>Popliteal Fossa</strong>)</td>
-<td><strong>X:</strong> MM → LM<br><strong>Y:</strong> Popliteal Fossa → Patellar Anterior Surface<br><strong>Z:</strong> midpoint MM-LM → Patellar Anterior Surface</td>
+<td><strong>X:</strong> MM (0 %) → LM (100 %)<br><strong>Y:</strong> Popliteal Fossa (0 %) → Patellar Anterior Surface (100 %)<br><strong>Z:</strong> midpoint MM-LM (0 %) → Patellar Anterior Surface (100 %)</td>
 <td>9. (0, 50, 80) <br> 11. (100, 50, 20)</td>
 <td>14. (100, 50, 80)<br> G. (100, 50, 0)</td>
 <td><img src="pics/ilustrations/12_right_lower_leg.jpeg" class="img-fluid" alt="Right Lower-leg"></td>
@@ -339,9 +363,9 @@ ul.task-list li input[type="checkbox"] {
 <td>The part of the leg between the knee and the ankle.</td>
 <td>Calf: The posterior segment of the lower leg, from the knee to the ankle. The calf muscles (gastrocnemius and soleus) overlay the tibia and fibula, starting below the knee joint and extending to the ankle. Shin: The anterior part of the lower leg, starting just below the knee joint and extending to the ankle. It primarily involves the tibia.</td>
 <td>Lateral Malleolus (<strong>LM</strong>)<br> Medial Malleolus (<strong>MM</strong>)<br> <strong>Patellar Anterior Surface</strong> <br> Back of the knee (<strong>Popliteal Fossa</strong>)</td>
-<td><strong>X:</strong> LM → MM<br><strong>Y:</strong> Popliteal Fossa → Patellar Anterior Surface<br><strong>Z:</strong> midpoint MM-LM → Patellar Anterior Surface</td>
+<td><strong>X:</strong> LM (0 %) → MM (100 %)<br><strong>Y:</strong> Popliteal Fossa (0 %) → Patellar Anterior Surface (100 %)<br><strong>Z:</strong> midpoint MM-LM (0 %) → Patellar Anterior Surface (100 %)</td>
 <td>10. (100, 50, 80) <br> 12. (0, 50, 20)</td>
-<td>15. (0, 50, 80)<br> G. (0, 50, 0)</td>
+<td>15. (0, 50, 80)<br> H. (0, 50, 0)</td>
 <td><img src="pics/ilustrations/13_left_lower_leg.jpeg" class="img-fluid" alt="Left Lower-leg"></td>
 <td style="text-align: right;"></td>
 </tr>
@@ -350,8 +374,8 @@ ul.task-list li input[type="checkbox"] {
 <td>(Right, Foot)</td>
 <td>The structure found below the ankle joint required for locomotion.</td>
 <td>The distal extremity of the lower leg, starting at the ankle joint (where the tibia, fibula, and talus meet) and extending to the tips of the toes. It includes the tarsus, metatarsus, and phalanges.</td>
-<td>Heel Bone, Calcaneal Tuberosity (<strong>CT</strong>)<br> Tip of the big toe, First Metatarsal Head (<strong>FME</strong>)<br> Lateral Malleolus (<strong>LM</strong>)<br> Medial Malleolus (MM)</td>
-<td><strong>X:</strong> MM → LM<br><strong>Y:</strong> CT → FME<br><strong>Z:</strong> CT to MM-LM line</td>
+<td>Heel Bone, Calcaneal Tuberosity (<strong>CT</strong>)<br> First metatarsal head (<strong>FMH</strong>), at the first metatarsophalangeal joint<br> Lateral Malleolus (<strong>LM</strong>)<br> Medial Malleolus (MM)</td>
+<td><strong>X:</strong> MM (0 %) → LM (100 %)<br><strong>Y:</strong> CT (0 %) → FMH (100 %)<br><strong>Z:</strong> CT (0 %) → MM-LM line (100 %)</td>
 <td>13. (50, 60, 80)</td>
 <td>16. (50, 100, 40)<br>18. (50, 0, 50)</td>
 <td><img src="pics/ilustrations/14_right_foot.jpeg" class="img-fluid" alt="Right Foot"></td>
@@ -362,8 +386,8 @@ ul.task-list li input[type="checkbox"] {
 <td>(Left, Foot)</td>
 <td>The structure found below the ankle joint required for locomotion.</td>
 <td>The distal extremity of the lower leg, starting at the ankle joint (where the tibia, fibula, and talus meet) and extending to the tips of the toes. It includes the tarsus, metatarsus, and phalanges.</td>
-<td>Heel Bone, Calcaneal Tuberosity (<strong>CT</strong>)<br> Tip of the big toe, First Metatarsal Head (<strong>FME</strong>)<br> Lateral Malleolus (<strong>LM</strong>)<br> Medial Malleolus (MM)</td>
-<td><strong>X:</strong> LM → MM<br><strong>Y:</strong> CT → FME<br><strong>Z:</strong> CT to MM-LM line</td>
+<td>Heel Bone, Calcaneal Tuberosity (<strong>CT</strong>)<br> First metatarsal head (<strong>FMH</strong>), at the first metatarsophalangeal joint<br> Lateral Malleolus (<strong>LM</strong>)<br> Medial Malleolus (MM)</td>
+<td><strong>X:</strong> LM (0 %) → MM (100 %)<br><strong>Y:</strong> CT (0 %) → FMH (100 %)<br><strong>Z:</strong> CT (0 %) → MM-LM line (100 %)</td>
 <td>14. (50, 60, 80)</td>
 <td>17. (50, 100, 40)<br>19. (50, 0, 50)</td>
 <td><img src="pics/ilustrations/15_left_foot.jpeg" class="img-fluid" width="300" alt="Left Foot"></td>
@@ -371,9 +395,10 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>NOTE: Joint markers should be annotated in the same coordinate system as their proximal body part. For example, the right shoulder joint marker should be annotated in the same coordinate system as torso, and the right elbow joint marker should be annotated in the same coordinate system as the right upper-arm.</p>
+<p>NOTE: Joint markers should be annotated in the same coordinate system as their proximal body part. For example, the right shoulder joint marker should be annotated in the same coordinate system as torso, and the right elbow joint marker should be annotated in the same coordinate system as the right upper-arm. The same rule applies to any position on the boundary between two body parts: it is annotated in the proximal body part, that is, the body part closer to the thorax. For example, a respiration belt at the level of the xiphoid process is annotated in the torso-chest coordinate system (Z ≈ 0 %), not in the abdomen (Z ≈ 100 %).</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -454,7 +479,8 @@ ul.task-list li input[type="checkbox"] {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -463,8 +489,69 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -478,6 +565,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -640,44 +728,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -775,6 +873,9 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

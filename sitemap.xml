@@ -1,23 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://unisep-framework.github.io/anatomical_table.html</loc>
-    <lastmod>2025-10-15T15:49:45.098Z</lastmod>
+    <loc>https://unisep-framework.github.io/use_cases.html</loc>
+    <lastmod>2026-12-15T12:01:12.261Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unisep-framework.github.io/CHANGELOG.html</loc>
+    <lastmod>2026-12-15T12:01:12.203Z</lastmod>
   </url>
   <url>
     <loc>https://unisep-framework.github.io/index.html</loc>
-    <lastmod>2025-10-15T15:49:45.099Z</lastmod>
+    <lastmod>2026-12-15T12:01:12.204Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unisep-framework.github.io/schema.html</loc>
+    <lastmod>2026-12-15T12:01:12.259Z</lastmod>
   </url>
   <url>
     <loc>https://unisep-framework.github.io/paper.html</loc>
-    <lastmod>2025-10-15T15:49:45.099Z</lastmod>
-  </url>
-  <url>
-    <loc>https://unisep-framework.github.io/LICENSE.html</loc>
-    <lastmod>2025-10-15T15:49:45.098Z</lastmod>
+    <lastmod>2026-12-15T12:01:12.204Z</lastmod>
   </url>
   <url>
     <loc>https://unisep-framework.github.io/authors.html</loc>
-    <lastmod>2025-10-15T15:49:45.099Z</lastmod>
+    <lastmod>2026-12-15T12:01:12.203Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unisep-framework.github.io/anatomical_table.html</loc>
+    <lastmod>2026-12-15T12:01:12.203Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unisep-framework.github.io/LICENSE.html</loc>
+    <lastmod>2026-12-15T12:01:12.203Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unisep-framework.github.io/placement_preview.html</loc>
+    <lastmod>2026-12-15T12:01:12.259Z</lastmod>
   </url>
 </urlset>
