@@ -3,6 +3,7 @@ project:
   resources:
     - schema/**
     - examples/**
+    - placement/**
 
 website:
   navbar:
@@ -11,6 +12,8 @@ website:
         text: Home
       - href: anatomical_table.qmd
         text: Landmark table
+      - href: placement_preview.qmd
+        text: Placement preview
       - href: use_cases.qmd
         text: Use cases
       - href: schema.qmd

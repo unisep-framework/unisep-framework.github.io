@@ -1,0 +1,115 @@
+---
+title: "Placement preview"
+toc: false
+format:
+  html:
+    css: placement/preview.css
+---
+
+Select a body segment, then click the blue surface to place a sensor and see its UNISEP coordinates.
+
+```{=html}
+<div id="placement-preview">
+  <p id="load-status" role="status">Loading the 3D model…</p>
+  <noscript>Enable JavaScript to use the placement preview.</noscript>
+  <div class="placement-layout" hidden>
+    <section class="body-picker" aria-labelledby="body-label">
+      <h2 id="body-label"><span>1</span> Body segment</h2>
+      <div class="body-map">
+        <span class="side-label" title="Subject’s right">R</span>
+        <canvas id="body" aria-label="Front view with the selected segment highlighted in blue. Use the list below to select a segment."></canvas>
+        <span class="side-label" title="Subject’s left">L</span>
+      </div>
+      <select class="form-select" id="segment" aria-label="Body segment"></select>
+    </section>
+    <section class="sensor-picker" aria-labelledby="sensor-label">
+      <h2 id="sensor-label"><span>2</span> Sensor placement <small>3D</small></h2>
+      <div class="model-view">
+        <canvas id="model" tabindex="0" role="application" aria-label="3D sensor placement" aria-describedby="model-help keyboard-help"></canvas>
+        <div class="model-controls">
+          <button type="button" id="zoom-in" title="Zoom in" aria-label="Zoom in"><i class="bi bi-plus-lg"></i></button>
+          <button type="button" id="zoom-out" title="Zoom out" aria-label="Zoom out"><i class="bi bi-dash-lg"></i></button>
+          <button type="button" id="reset-view" title="Reset view" aria-label="Reset view"><i class="bi bi-arrow-counterclockwise"></i></button>
+        </div>
+        <div id="view-label"></div>
+        <div id="model-message" role="status"></div>
+      </div>
+      <div class="model-footer">
+        <span id="model-help"><i class="bi bi-arrows-move"></i> Drag to rotate</span>
+        <label class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="bones" checked> Bones</label>
+        <label class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="landmarks" checked> Landmarks</label>
+      </div>
+      <span class="visually-hidden" id="keyboard-help">Use arrow keys to rotate, Shift and arrow keys to move the crosshair, Enter to place, and Home to reset the view.</span>
+    </section>
+    <section class="coordinates" aria-labelledby="coordinates-label">
+      <h2 id="coordinates-label"><span>3</span> UNISEP coordinates</h2>
+      <div class="placement-state">
+        <span id="placement-status"></span>
+        <button id="clear" class="btn btn-link btn-sm" type="button">Clear</button>
+      </div>
+      <div id="values" aria-live="polite" aria-atomic="true"></div>
+      <div class="record-actions">
+        <button type="button" class="btn btn-primary" id="view-json"><i class="bi bi-braces"></i> View JSON</button>
+        <button type="button" class="btn btn-outline-primary" id="copy-coordinates"><i class="bi bi-clipboard"></i> Copy XYZ</button>
+      </div>
+      <span class="feedback" role="status"></span>
+    </section>
+  </div>
+  <section class="projections" hidden aria-labelledby="projection-label">
+    <h2 id="projection-label">2D views</h2>
+    <div class="projection-grid">
+      <div>
+        <h3>Axis X <small id="side-name">Right side</small></h3>
+        <canvas aria-label="Side view along the X axis, showing Y and Z"></canvas>
+      </div>
+      <div>
+        <h3>Axis Y <small>Front</small></h3>
+        <canvas aria-label="Front view along the Y axis, showing X and Z"></canvas>
+      </div>
+      <div>
+        <h3>Axis Z <small>Top</small></h3>
+        <canvas aria-label="Top view along the Z axis, showing X and Y"></canvas>
+      </div>
+    </div>
+    <div class="plot-key">
+      <span><i class="legend-dot"></i> Landmark</span>
+      <span><i class="legend-dot occluded"></i> Hidden landmark or midpoint</span>
+      <span><i class="bi bi-arrow-right" aria-hidden="true"></i> Segment axis</span>
+      <span><i class="legend-dot sensor"></i> Sensor projection</span>
+    </div>
+  </section>
+  <dialog id="record-dialog" aria-labelledby="record-heading">
+    <div class="record-header">
+      <h3 id="record-heading">Placement record</h3>
+      <button class="btn-close" aria-label="Close" type="button"></button>
+    </div>
+    <p>UNISEP 0.2.0 · <a href="schema/v0.2/placement-record.schema.json" target="_blank" rel="noopener">JSON Schema</a></p>
+    <pre id="record"></pre>
+    <div class="record-actions">
+      <button type="button" class="btn btn-primary" id="copy-json"><i class="bi bi-clipboard"></i> Copy JSON</button>
+      <a class="btn btn-outline-primary" id="download"><i class="bi bi-download"></i> Download JSON</a>
+    </div>
+    <span class="feedback" role="status"></span>
+  </dialog>
+</div>
+<script type="module" src="placement/preview.js"></script>
+```
+
+::: {.placement-notes}
+**Interpreting the model.** The bones show approximate anatomy to help locate landmarks. The sensor always sits on the skin. Use **Bones** and **Landmarks** to show or hide each layer in all views.
+
+**Reading the coordinates.** Each [landmark pair](anatomical_table.qmd) runs from 0% to 100%. Points beyond those landmarks can give values outside that range. The [placement record](schema.qmd) uses `template` because the landmarks are estimates on a generic model. For participant data, [measure the placement](index.qmd#sensor-placement-protocol) on the individual.
+
+<details>
+<summary>How the preview defines the axes</summary>
+
+Each heading names the axis you look along. The thin arrows show the other two axes and point from 0% toward 100%. Each arrow runs through the midpoint of its landmark pair. The dashed lines follow the sensor.
+
+The front, side and top projections follow the selected segment's [coordinate system](index.qmd#formal-definition). The preview constructs X first. It uses the Y landmark pair next for the neck, hands and feet, the body's longitudinal direction for the thorax, and the Z pair for the other segments. Each percentage uses the projected distance between that axis's own landmarks. The choice of axes and landmark positions is specific to this template.
+
+For a joint or a point on a segment boundary, select the segment closer to the thorax.
+
+</details>
+
+The skin uses [SMPL-Body](https://smpl.is.tue.mpg.de/bodylicense.html) by the Max Planck Institute for Intelligent Systems ([Loper et al., 2015](https://smpl.is.tue.mpg.de/)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Meshcapade's samples](https://github.com/Meshcapade/SMPL_texture_samples) were averaged, reposed and segmented for this preview. The skeleton is a simplified, reposed and segmented adaptation of [Écorché](https://github.com/Charleeh/ecorche), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), based on BodyParts3D © The Database Center for Life Science and Z-Anatomy by Gauthier Kervyn ([credits](https://github.com/Charleeh/ecorche/blob/main/ATTRIBUTION.md)).
+:::

@@ -28,6 +28,7 @@ Reviewer revision accompanying the revised Scientific Data manuscript.
 - Schema rules that tie `PrecisionLevel` to the nominal precision level of `MeasurementMethod` (1: visual estimate; 2: tape measure, caliper; 3: 3D digitizer, optical motion capture, 3D surface scan); the validation script checks them against `vocabularies.json`; two new negative fixtures.
 - Boundary rule: a position on the boundary between two segments is annotated in the proximal segment, i.e., the segment closer to the thorax, like a joint marker (landmark-table note and glossary).
 - Operational definition of the xiphoid process: the most caudal point of the sternum (xiphoid tip; PX in the ISB recommendations).
+- Placement preview page (`placement_preview.qmd`, `placement/`): select a body segment and a position on a 3D body model adapted from SMPL-Body (Loper et al., 2015; CC BY 4.0); the page computes the UNISEP coordinates with the formal definition, shows front, side and top projections with the landmarks, and exports a placement record with `MeasurementMethod: template` that validates against the schema. An approximate skeleton (`placement/bones.glb`, adapted from Écorché with BodyParts3D geometry; CC BY-SA 4.0) helps to locate landmarks and can be shown or hidden in all views. `scripts/build_preview_mesh.py` and `scripts/build_preview_bones.py` rebuild the skin and the skeleton; `tests/test_placement_preview.py` checks the preview against the landmark table, the schema and the Python implementation (requires Node.js 22+).
 
 ### Changed
 
